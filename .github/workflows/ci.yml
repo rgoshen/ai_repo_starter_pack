@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-test-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Select a setup step for your stack and remove others.
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: 'lts/*' }
+      # - uses: actions/setup-python@v5
+      #   with: { python-version: '3.12' }
+      # - uses: actions/setup-java@v4
+      #   with: { distribution: 'temurin', java-version: '21' }
+
+      - name: Install dependencies
+        run: |
+          echo "Install commands here (npm ci / pip install -r requirements.txt / gradle assemble)"
+
+      - name: Lint & Type Check
+        run: |
+          echo "Run linters and type checks (eslint/mypy/ruff/flake8/tsc/etc.)"
+
+      - name: Unit & Integration Tests
+        run: |
+          echo "Run unit and integration tests with coverage"
+
+      - name: Accessibility checks (web apps)
+        run: |
+          echo "Run axe/lighthouse checks (optional; add when FE present)"
+
+      - name: Build artifacts
+        run: |
+          echo "Build project artifacts (optional)"
+
+  security-scans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependency scan
+        run: echo "Run dep scanning (e.g., npm audit, pip-audit, osv-scanner)"
+      - name: SAST
+        run: echo "Run static analysis (Bandit/CodeQL/Semgrep/etc.)"
+      - name: Container scan
+        run: echo "Scan container images (Trivy/Grype)"
+      - name: IaC scan
+        run: echo "Scan Terraform/CloudFormation/K8s manifests (Checkov/Terraform-validate)"
+      - name: SBOM
+        run: echo "Generate SBOM (Syft/cyclonedx) and upload as artifact"

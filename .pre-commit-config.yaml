@@ -1,0 +1,16 @@
+# Pre-commit hooks (language-agnostic defaults)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+  # Add language-specific formatters/linters when stack is chosen
+  # - repo: https://github.com/psf/black
+  # - repo: https://github.com/charliermarsh/ruff-pre-commit
+  # - repo: https://github.com/pre-commit/mirrors-eslint

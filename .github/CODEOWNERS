@@ -1,0 +1,7 @@
+# CODEOWNERS (Template)
+# Map folders to reviewers (teams or individuals). Examples:
+# /frontend/   @team-frontend
+# /backend/    @team-backend
+# /infra/      @team-devsecops
+# /docs/       @team-architects
+# *            @repo-maintainers
